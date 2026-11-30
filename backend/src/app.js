@@ -15,13 +15,13 @@ userRoutes(app);
 app.get("/", (req, res) => {
   res.send("Hello from Express Nodemon!");
 });
-export { app };
 
 //Socket Setup
 const server = createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: "*",
+    origin: "https://supreme-xylophone-w5grgjvg9w9f5v6j-5173.app.github.dev",
+    methods: ["GET", "POST"],
   },
 });
 io.on("connection", (socket) => {
@@ -30,4 +30,4 @@ io.on("connection", (socket) => {
     console.log("user disconnected:", socket.id);
   });
 });
-export { server as SocketServer };
+export { server as app };
