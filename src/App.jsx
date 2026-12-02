@@ -4,8 +4,8 @@ import { Signup } from "./pages/Signup.jsx";
 import { Login } from "./pages/Login.jsx";
 import { AuthContextProvider } from "./contexts/AuthContext.jsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import { io } from "socket.io-client";
-const socket = io(import.meta.env.VITE_SOCKET_HOST);
+import { SocketIOContextProvider } from "./contexts/SocketIOContext.jsx";
+
 const queryClient = new QueryClient();
 const router = createBrowserRouter([
   {
@@ -21,18 +21,14 @@ const router = createBrowserRouter([
     element: <Login />,
   },
 ]);
-socket.on("connect", () => {
-  console.log("connected to socket.io as", socket.id);
-});
-socket.on("connect_error", (err) => {
-  console.error("socket.io connect error:", err);
-});
 
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthContextProvider>
-        <RouterProvider router={router} />
+        <SocketIOContextProvider>
+          <RouterProvider router={router} />
+        </SocketIOContextProvider>
       </AuthContextProvider>
     </QueryClientProvider>
   );

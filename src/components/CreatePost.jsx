@@ -2,15 +2,20 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext.jsx";
 import { createPost } from "../api/posts.js";
+import { useSocket } from "../contexts/SocketIOContext.jsx";
 export function CreatePost() {
   const [image, setImage] = useState("");
   const [title, setTitle] = useState("");
   const [contents, setContents] = useState("");
   const [token] = useAuth();
   const queryClient = useQueryClient();
+  const { socket } = useSocket();
   const createPostMutation = useMutation({
     mutationFn: () => createPost(token, { title, contents, image }),
-    onSuccess: () => queryClient.invalidateQueries(["posts"]),
+    onSuccess: () => {
+      queryClient.invalidateQueries(["posts"]),
+        socket.emit("notif.newpost", `New post created: ${title}`);
+    },
   });
   const handleSubmit = (e) => {
     e.preventDefault();

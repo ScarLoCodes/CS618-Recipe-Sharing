@@ -1,0 +1,8 @@
+import mongoose, { Schema } from 'mongoose'
+const notificationSchema = new Schema({
+  username: { type: String, required: true },
+  message: { type: String, required: true },
+  room: { type: String, required: true },
+  sent: { type: Date, expires: 60 * 60 * 24, default: Date.now, required: true },
+})
+export const Notification = mongoose.model('notification', notificationSchema)

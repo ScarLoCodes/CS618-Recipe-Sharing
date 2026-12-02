@@ -5,6 +5,7 @@ import bodyParser from "body-parser";
 import cors from "cors";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
+import { handleSocket } from "./socket.js";
 
 //Express Setup
 const app = express();
@@ -24,10 +25,7 @@ const io = new Server(server, {
     methods: ["GET", "POST"],
   },
 });
-io.on("connection", (socket) => {
-  console.log("user connected:", socket.id);
-  socket.on("disconnect", () => {
-    console.log("user disconnected:", socket.id);
-  });
-});
+
+handleSocket(io);
+
 export { server as app };
