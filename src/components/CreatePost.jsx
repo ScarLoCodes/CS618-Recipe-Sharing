@@ -12,9 +12,12 @@ export function CreatePost() {
   const { socket } = useSocket();
   const createPostMutation = useMutation({
     mutationFn: () => createPost(token, { title, contents, image }),
-    onSuccess: () => {
+    onSuccess: (post) => {
       queryClient.invalidateQueries(["posts"]),
-        socket.emit("notif.newpost", `New post created: ${title}`);
+        socket.emit("notif.newpost", {
+          message: `New post created: ${post.title}`,
+          postId: post._id,
+        });
     },
   });
   const handleSubmit = (e) => {

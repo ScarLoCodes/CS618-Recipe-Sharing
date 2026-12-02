@@ -25,11 +25,12 @@ export function handleSocket(io) {
     socket.on("disconnect", () => {
       console.log("user disconnected:", socket.id);
     });
-    socket.on("notif.newpost", (message) => {
-      console.log(`${socket.user.username}: ${message}`);
+    socket.on("notif.newpost", (notification) => {
+      console.log(`${socket.user.username}: ${notification.message}`);
       socket.broadcast.emit("notif.newpost", {
         author: socket.user.username,
-        message,
+        message: notification.message,
+        postId: notification.postId,
         sent: new Date().toISOString(),
       });
     });

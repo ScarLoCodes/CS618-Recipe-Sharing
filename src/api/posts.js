@@ -20,3 +20,8 @@ posts`,
   );
   return await res.json();
 };
+
+export const getPostById = async (id) => {
+  const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}/posts/${id}`);
+  return await res.json();
+};
